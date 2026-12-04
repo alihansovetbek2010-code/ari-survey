@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>ARI FTC Survey</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm, trustworthy form for school robotics teams
+   IDEA a pit-crew fault diagnosis: each answer narrows the path to one specific problem
+   PICTURE the question card itself, with the diagnosis path (part, stage, problem) growing above it
+   COLOUR warm paper #f7f6ef, deep pine #164a3f, ink #13251f, soft pine tint for chosen answers
+   TYPE Onest 700 for questions + Onest 400 for text (covers Cyrillic)
+   LAYOUT laptop: slim top bar, one centred 720px card; phone: the same card full width, buttons at the foot */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6ef,#0f1613);--card:light-dark(#fdfdf8,#16201c);--ink:light-dark(#13251f,#e6eee9);--muted:light-dark(#56655f,#9fb0a8);--line:light-dark(#d6d9cd,#2c3a34);--pine:light-dark(#164a3f,#7cc8a8);--on-pine:light-dark(#ffffff,#0b1813);--tint:light-dark(#e2ede5,#1c3a2f);--warn:light-dark(#a3361f,#f39a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand b{font-size:20px;letter-spacing:-.01em;color:var(--pine)}
+.brand span{color:var(--muted);font-size:14px}
+.team{font-size:14px;color:var(--muted);white-space:nowrap}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--pine);color:var(--on-pine)}
+main{padding-block:clamp(20px,4vw,48px)}
+.wrap{max-width:760px;margin:0 auto}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;min-height:30px}
+.chip{display:inline-flex;align-items:center;max-width:100%;padding:4px 12px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:13px;line-height:1.5}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sep{color:var(--muted);font-size:13px;align-self:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--pine);font-weight:600}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:10px 0 24px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pine);border-radius:4px;transition:width .3s}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:700}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;margin:0 0 6px;font-weight:700}
+.hint{color:var(--muted);margin:0 0 20px;font-size:15px}
+.lead{font-size:17px;margin:0 0 12px;max-width:62ch}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 16px;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--pine)}
+.opt:focus-visible,.btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.opt[aria-checked=true]{background:var(--tint);border-color:var(--pine)}
+.opt[disabled]{opacity:.45;cursor:not-allowed}
+.mark{flex:none;width:20px;height:20px;border:2px solid var(--muted);border-radius:50%;display:grid;place-items:center}
+.multi .mark{border-radius:5px}
+.opt[aria-checked=true] .mark{border-color:var(--pine);background:var(--pine)}
+.opt[aria-checked=true] .mark::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--on-pine)}
+.multi .opt[aria-checked=true] .mark::after{width:9px;height:5px;border-radius:0;background:none;border:2px solid var(--on-pine);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.field{display:block;margin-top:12px}
+.field>span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--pine);outline-offset:0;border-color:var(--pine)}
+.sub{font-weight:600;margin:22px 0 10px;font-size:16px}
+.sub:first-of-type{margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .opt{width:auto;flex:1 1 90px;justify-content:flex-start}
+.err{color:var(--warn);font-size:14px;margin:14px 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 22px;font-weight:600;cursor:pointer;min-height:48px}
+.btn.main{background:var(--pine);border-color:var(--pine);color:var(--on-pine);margin-left:auto}
+.btn.main[disabled]{opacity:.6;cursor:progress}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 26px;padding:16px 0;border-block:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--muted)}
+.facts strong{display:block;font-size:22px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin:16px 0 0}
+.summary{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.summary li{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.summary small{color:var(--muted);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){.opts.two{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.btn{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){.bar i,.opt{transition:none}}
+</style>
+
+<header class="top band">
+  <div class="brand"><b>ARI</b><span>Asian Research Institute</span></div>
+  <div class="team">SANA FTC #24697</div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap">
+    <div id="path" class="path" aria-label="Your path"></div>
+    <section id="card" class="card" aria-live="polite"></section>
+  </div>
+</main>
+
+<script>
+{
+// Paste the Google Apps Script web app URL here to collect responses in a Google Sheet.
+// Left empty, the survey runs in preview mode and sends nothing.
+const ENDPOINT = '';
+
+const UI = {
+  en: {
+    title: 'Which technical problem held your team back most this season?',
+    intro1: 'Pick the one problem that hurt your robot most in the BioBuzz season. Each answer decides the next question, so you only see what fits your team.',
+    intro2: 'ARI will use the results to choose its first research topic with university professors.',
+    fq: 'questions', ft: 'minutes', fl: 'languages',
+    start: 'Start the survey', back: 'Back', next: 'Continue', submit: 'Submit answers', sending: 'Sending…',
+    qOf: (n, t) => `Question ${n} of ${t}`, partA: 'Finding the problem', partB: 'Context',
+    other: 'Other', otherPh: 'Write your answer',
+    needOne: 'Please choose an answer.', needOther: 'Please write your answer for “Other”.', needBoth: 'Please answer both parts.',
+    seasons: 'Seasons in FTC, including this one', country: 'Country', countryPh: 'Choose a country',
+    team: 'FTC team number (optional)', textPh: 'One or two sentences',
+    thanks: 'Thank you!', thanksBody: 'Your answers help ARI find the problems that hold FTC teams back most and choose what to research first.',
+    preview: 'Preview mode: this copy is not connected to a response sheet, so your answers were not sent anywhere.',
+    sendErr: 'Your answers could not be sent. Check your connection and try again.',
+    yours: 'Your answers', again: 'Start a new response', skipped: 'Skipped'
+  },
+  ru: {
+    title: 'Какая техническая проблема больше всего мешала вашей команде в этом сезоне?',
+    intro1: 'Выберите одну проблему, которая больше всего мешала вашему роботу в сезоне BioBuzz. Каждый ответ определяет следующий вопрос, поэтому вы увидите только то, что подходит вашей команде.',
+    intro2: 'ARI использует результаты, чтобы вместе с университетскими профессорами выбрать первую тему исследования.',
+    fq: 'вопросов', ft: 'минут', fl: 'языка',
+    start: 'Начать опрос', back: 'Назад', next: 'Далее', submit: 'Отправить ответы', sending: 'Отправка…',
+    qOf: (n, t) => `Вопрос ${n} из ${t}`, partA: 'Поиск проблемы', partB: 'Контекст',
+    other: 'Другое', otherPh: 'Напишите свой ответ',
+    needOne: 'Пожалуйста, выберите ответ.', needOther: 'Пожалуйста, напишите ответ для «Другое».', needBoth: 'Пожалуйста, ответьте на обе части.',
+    seasons: 'Сезонов в FTC, включая этот', country: 'Страна', countryPh: 'Выберите страну',
+    team: 'Номер команды FTC (необязательно)', textPh: 'Одно-два предложения',
+    thanks: 'Спасибо!', thanksBody: 'Ваши ответы помогут ARI найти проблемы, которые больше всего мешают командам FTC, и выбрать, что исследовать в первую очередь.',
+    preview: 'Режим предпросмотра: эта копия не подключена к таблице ответов, поэтому ответы никуда не отправлены.',
+    sendErr: 'Не удалось отправить ответы. Проверьте подключение и попробуйте ещё раз.',
+    yours: 'Ваши ответы', again: 'Заполнить заново', skipped: 'Пропущено'
+  }
+};
+
+// [id, English, Russian]
+const PARTS = [
+  ['drivetrain', 'Drivetrain', 'Драйвтрейн (шасси)'],
+  ['intake', 'Intake', 'Интейк'],
+  ['flower', 'Flower take-up (collects pollen from the flowers)', 'Механизм забора с цветков (flower take-up)'],
+  ['transfer', 'Transfer (moves pollen to the shooter)', 'Трансфер (подаёт пыльцу в шутер)'],
+  ['shooter', 'Shooter', 'Шутер'],
+  ['hood', 'Hood', 'Худ'],
+  ['turret', 'Turret', 'Турель'],
+  ['sensors', 'Sensors and code only (odometry, Limelight, autonomous, general code)', 'Только датчики и код (одометрия, Limelight, автоном, общий код)']
+];
+const MECH = ['drivetrain', 'intake', 'flower', 'transfer', 'shooter', 'hood', 'turret'];
+const SHORT = {drivetrain: ['Drivetrain', 'Драйвтрейн'], intake: ['Intake', 'Интейк'], flower: ['Flower take-up', 'Забор с цветков'], transfer: ['Transfer', 'Трансфер'], shooter: ['Shooter', 'Шутер'], hood: ['Hood', 'Худ'], turret: ['Turret', 'Турель'], sensors: ['Sensors and code', 'Датчики и код'], design: ['Design', 'Проектирование'], build: ['Building', 'Сборка'], prog: ['Programming', 'Программирование'], odo: ['Odometry', 'Одометрия'], cam: ['Camera', 'Камера'], auto: ['Autonomous', 'Автоном'], code: ['General code', 'Общий код']};
+
+const P3 = {
+  'drivetrain.design': [['Wheels not placed symmetrically, so strafing is poor', 'Колёса расположены несимметрично, поэтому плохой страйф'], ['Wrong gear ratio: too slow or too little torque', 'Неверное передаточное число: слишком медленно или мало крутящего момента'], ['Not enough room left for other mechanisms', 'Не хватает места для других механизмов'], ['Weight or center of gravity is off', 'Неправильный вес или центр тяжести']],
+  'drivetrain.build': [['Gears wear out or jam', 'Шестерни стираются или заклинивают'], ['Motors seize up or wear out quickly', 'Моторы заедают или быстро изнашиваются'], ['Chassis bends or bolts loosen in matches', 'Рама гнётся или болты раскручиваются в матчах'], ['Mecanum rollers wear or wheels slip', 'Ролики меканумов изнашиваются или колёса проскальзывают']],
+  'drivetrain.prog': [['Robot drives in the wrong direction', 'Робот едет не в ту сторону'], ['Mecanum movement is wrong (strafing, diagonals)', 'Меканум движется неправильно (страйф, диагонали)'], ['Robot turns inaccurately', 'Робот неточно поворачивает'], ['Field-centric drive works incorrectly', 'Field-centric управление работает неправильно']],
+  'intake.design': [['Dead zones where pollen stops (between stages or on a ramp)', 'Мёртвые зоны, где пыльца останавливается (между ступенями или на рампе)'], ['Wrong roller compression: too much or too little grip', 'Неверная компрессия роликов: слишком сильный или слабый захват'], ['Intake is too narrow or slow to collect pollen', 'Интейк слишком узкий или медленный'], ['Hard to fit inside the size limit', 'Сложно уместить в ограничение по размеру']],
+  'intake.build': [['Pollen gets stuck inside the robot', 'Пыльца застревает внутри робота'], ['Intake is heavy and hard to mount inside the robot', 'Интейк тяжёлый, его сложно установить внутри робота'], ['Shafts bend under load', 'Валы гнутся под нагрузкой'], ['Rollers, bands or flaps wear out', 'Ролики, ремни или лопасти изнашиваются']],
+  'intake.prog': [['Jams are not detected or cleared', 'Заклинивания не обнаруживаются и не устраняются'], ['Wrong intake speed', 'Неверная скорость интейка'], ['Storage overfills (no full-storage detection)', 'Хранилище переполняется (нет определения заполнения)'], ['Sensor counts the same pollen twice', 'Датчик считает одну пыльцу дважды']],
+  'flower.design': [['Unclear how to mount it, so extra plates or parts were needed', 'Непонятно, как закрепить, поэтому понадобились лишние пластины или детали'], ['Gear-driven design is unreliable', 'Конструкция на шестернях ненадёжна'], ['Mechanism is too big or heavy', 'Механизм слишком большой или тяжёлый'], ['Pollen is not taken from the flower reliably', 'Пыльца забирается с цветка ненадёжно']],
+  'flower.build': [['Mechanism is bulky and gets damaged in matches', 'Механизм громоздкий и повреждается в матчах'], ['Assembly is complicated', 'Сложная сборка'], ['Servos break when connected directly to the load', 'Сервы ломаются при прямом подключении к нагрузке'], ['Gears wear or slip', 'Шестерни стираются или проскальзывают']],
+  'flower.prog': [['Wrong servo positions', 'Неверные позиции серво'], ['Wrong color detection', 'Неверное определение цвета'], ['Wrong sorting order', 'Неверный порядок сортировки'], ['Timing is out of sync with intake and transfer', 'Тайминг не синхронизирован с интейком и трансфером']],
+  'transfer.design': [['Wrong speed or gear ratio', 'Неверная скорость или передаточное число'], ['Pollen path has gaps or tight spots', 'В пути пыльцы есть зазоры или узкие места'], ['Hard to fit between intake and shooter', 'Сложно уместить между интейком и шутером'], ['Hard to reach for repairs', 'Трудно добраться для ремонта']],
+  'transfer.build': [['Too fast, with too little torque', 'Слишком быстрый, но мало крутящего момента'], ['Feeding into the shooter is unstable', 'Нестабильная подача в шутер'], ['Pollen jams in the transfer path', 'Пыльца застревает в трансфере'], ['Belts or rollers wear or slip', 'Ремни или ролики изнашиваются или проскальзывают']],
+  'transfer.prog': [['Jams are not detected or cleared', 'Заклинивания не обнаруживаются и не устраняются'], ['Wrong feeding speed', 'Неверная скорость подачи'], ['Uneven time between shots', 'Неравномерные интервалы между выстрелами'], ['Feeds before the shooter is ready', 'Подаёт до готовности шутера']],
+  'shooter.design': [['Wrong flywheel size or compression', 'Неверный размер или компрессия маховика'], ['Flywheel too light, so speed drops between shots', 'Маховик слишком лёгкий, скорость падает между выстрелами'], ['Motor or gear ratio can’t reach the target speed', 'Мотор или передаточное число не дают нужную скорость'], ['Hard to fit with the turret and transfer', 'Сложно уместить вместе с турелью и трансфером']],
+  'shooter.build': [['Pollen feeds into the shooter unevenly', 'Пыльца подаётся в шутер неравномерно'], ['Flywheel wheels wear or vibrate', 'Колёса маховика изнашиваются или вибрируют'], ['Shots vary because parts loosen', 'Выстрелы разные из-за ослабших деталей'], ['Motors overheat', 'Моторы перегреваются']],
+  'shooter.prog': [['Flywheel speed is unstable', 'Нестабильная скорость маховика'], ['Speed recovers slowly between shots', 'Скорость медленно восстанавливается между выстрелами'], ['Shooting distance is inaccurate', 'Неточная дальность выстрела'], ['Shoots before reaching target speed', 'Стреляет до набора нужной скорости']],
+  'hood.design': [['Hood is fixed at one angle, so range depends only on RPM', 'Худ зафиксирован под одним углом, дальность зависит только от RPM'], ['Hood has no curve, so shots drift left or right', 'У худа нет изгиба (арки), выстрелы уходят влево или вправо'], ['Angle range is too small', 'Слишком маленький диапазон углов'], ['Hard to mount the servo or linkage', 'Сложно закрепить серво или рычаги']],
+  'hood.build': [['Hood angle is not optimal', 'Неоптимальный угол худа'], ['Pollen flies left or right', 'Пыльца летит влево или вправо'], ['Servo can’t hold the angle under load', 'Серво не держит угол под нагрузкой'], ['Hood flexes or loosens over time', 'Худ гнётся или разбалтывается со временем']],
+  'hood.prog': [['Wrong shooting angle', 'Неверный угол выстрела'], ['Hood movement is unstable', 'Нестабильное движение худа'], ['Angle doesn’t adjust correctly for distance', 'Угол неправильно подстраивается под дистанцию'], ['Hood goes past its movement limits', 'Худ выходит за пределы движения']],
+  'turret.design': [['Gear module too small (for example 1.25), so teeth wear', 'Слишком маленький модуль шестерни (например, 1.25), зубья стираются'], ['V-groove bearing setup wears or loosens', 'Подшипники с V-канавкой изнашиваются или разбалтываются'], ['No room for cables to follow the rotation', 'Нет места для проводов при вращении'], ['Turret is too heavy and slow to turn', 'Турель слишком тяжёлая и медленно поворачивается']],
+  'turret.build': [['Turret slips', 'Турель проскальзывает'], ['Worn plastic lets the turret drop below the V-groove bearings', 'Изношенный пластик опускает турель ниже V-образных подшипников'], ['Backlash (play) as plates or gears wear', 'Люфт из-за износа пластин или шестерён'], ['Cables tangle or get pulled while turning', 'Провода путаются или натягиваются при повороте']],
+  'turret.prog': [['Wrong aiming angle', 'Неверный угол наведения'], ['Turret movement is unstable', 'Нестабильное движение турели'], ['Turret goes past its rotation limits', 'Турель выходит за пределы вращения'], ['Turret loses track of the target', 'Турель теряет цель']],
+  'sensors.odo': [['Wrong encoder direction or distance readings', 'Неверное направление энкодера или показания расстояния'], ['Robot position or heading is wrong or drifts', 'Позиция или направление робота неверны или «уплывают»'], ['Pods clog with dust from the field', 'Модули одометрии забиваются пылью с поля'], ['Ports and wires are hard to reach or plug in', 'К портам и проводам трудно добраться или подключить']],
+  'sensors.cam': [['Connection problems (cable, loose port, configuration)', 'Проблемы с подключением (кабель, выпадающий порт, конфигурация)'], ['AprilTags are not detected', 'AprilTags не распознаются'], ['Distance readings are wrong or noisy', 'Показания расстояния неверные или шумные'], ['Hard to mount the camera at the right fixed angle', 'Сложно закрепить камеру под нужным постоянным углом']],
+  'sensors.auto': [['Robot doesn’t follow the path accurately', 'Робот неточно следует по траектории'], ['Robot overshoots its target', 'Робот проезжает цель'], ['Autonomous gets stuck on an action', 'Автоном застревает на каком-то действии'], ['Routine is too slow to finish', 'Программа слишком медленная и не успевает']],
+  'sensors.code': [['Code runs slowly (long loop times)', 'Код работает медленно (долгий цикл)'], ['Commands from different subsystems conflict', 'Команды разных подсистем конфликтуют'], ['Hardware configuration errors (device names, settings)', 'Ошибки конфигурации железа (имена устройств, настройки)'], ['Hard to debug (no telemetry or logging)', 'Трудно отлаживать (нет телеметрии или логов)']]
+};
+
+// Every country and territory (ISO 3166-1 codes); names come from the browser in the chosen language.
+const CODES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+const DN = {};
+const cname = (code, lang) => { try { DN[lang] = DN[lang] || new Intl.DisplayNames([lang], {type: 'region'}); return DN[lang].of(code) || code; } catch (e) { return code; } };
+
+const opts = list => list.map((o, i) => o.length === 3 ? {id: o[0], en: o[1], ru: o[2]} : {id: 'o' + i, en: o[0], ru: o[1]});
+
+const Q = {
+  q1: {type: 'single', sec: 'A', col: 'q1_part', other: true, options: opts(PARTS),
+    en: 'Which part of your robot gave your team the most trouble this BioBuzz season?', ru: 'Какая часть робота доставила вашей команде больше всего проблем в сезоне BioBuzz?',
+    hen: 'Choose one. If several parts were involved, pick the one that hurt most.', hru: 'Выберите один вариант. Если проблема затронула несколько частей, выберите ту, которая мешала больше всего.'},
+  q2a: {type: 'single', sec: 'A', col: 'q2_stage_or_system', other: true,
+    options: opts([['design', 'CAD, design or prototyping (sizes, layout, gear ratios)', 'CAD, проектирование или прототипирование (размеры, компоновка, передаточные числа)'], ['build', 'Building and mechanical reliability (wear, jams, breakage)', 'Сборка и механическая надёжность (износ, заклинивание, поломки)'], ['prog', 'Programming and tuning', 'Программирование и настройка']]),
+    en: 'At what stage did the problem mainly show up?', ru: 'На каком этапе в основном возникала проблема?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q2b: {type: 'single', sec: 'A', col: 'q2_stage_or_system', other: true,
+    options: opts([['odo', 'Odometry', 'Одометрия'], ['cam', 'Limelight or another camera', 'Limelight или другая камера'], ['auto', 'Autonomous', 'Автоном'], ['code', 'General programming (code structure, speed, configuration)', 'Общее программирование (структура кода, скорость, конфигурация)']]),
+    en: 'Which system was it?', ru: 'Какая это была система?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q3: {type: 'single', sec: 'A', col: 'q3_problem', other: true,
+    en: 'Which of these best describes the problem?', ru: 'Что лучше всего описывает проблему?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q4: {type: 'multi', max: 2, sec: 'A', col: 'q4_why_hard', other: true,
+    options: opts([['We didn’t know how to find the cause or the right approach', 'Мы не знали, как найти причину или правильный подход'], ['We didn’t have the parts, tools or money we needed', 'Не хватало деталей, инструментов или денег'], ['We didn’t have enough time to test and improve it', 'Не хватало времени на тесты и доработку'], ['We had no mentor or experienced person to ask', 'Не было ментора или опытного человека, у которого можно спросить']]),
+    en: 'What made this problem hard to solve?', ru: 'Что мешало решить эту проблему?', hen: 'Choose up to two.', hru: 'Выберите не более двух.'},
+  q5: {type: 'single', sec: 'B', col: 'q5_frequency', other: true,
+    options: opts([['Once or twice', 'Один-два раза'], ['A few times a month', 'Несколько раз в месяц'], ['Almost every week', 'Почти каждую неделю'], ['Almost every practice or match', 'Почти на каждой тренировке или в каждом матче']]),
+    en: 'How often did this problem come up this season?', ru: 'Как часто возникала эта проблема в этом сезоне?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q6: {type: 'multi', sec: 'B', col: 'q6_impact', other: true,
+    options: opts([['We lost points or matches at competitions', 'Теряли очки или матчи на соревнованиях'], ['The robot stopped or broke during a match', 'Робот останавливался или ломался во время матча'], ['It delayed our building, testing or driver practice', 'Задерживались сборка, тесты или тренировки пилотов'], ['We had to spend money on replacement parts', 'Приходилось тратить деньги на запасные детали']]),
+    en: 'How did it affect your team?', ru: 'Как это повлияло на команду?', hen: 'Choose all that apply.', hru: 'Выберите все подходящие.'},
+  q7: {type: 'multi', sec: 'B', col: 'q7_tried', other: true, none: 4,
+    options: opts([['Trial and error on our own', 'Метод проб и ошибок самостоятельно'], ['Online resources (YouTube, Game Manual 0, Discord, forums, docs)', 'Онлайн-ресурсы (YouTube, Game Manual 0, Discord, форумы, документация)'], ['Asked a mentor, another team or an expert', 'Спрашивали ментора, другую команду или эксперта'], ['Redesigned the part or bought new parts', 'Переделали деталь или купили новые детали'], ['Nothing yet', 'Пока ничего']]),
+    en: 'What have you tried so far?', ru: 'Что вы уже пробовали?', hen: 'Choose all that apply.', hru: 'Выберите все подходящие.'},
+  q8: {type: 'single', sec: 'B', col: 'q8_status', other: true,
+    options: opts([['We solved it', 'Мы решили проблему'], ['It improved, or we found a workaround', 'Стало лучше, или нашли обходной путь'], ['We tried fixes, but nothing helped', 'Пробовали исправить, но ничего не помогло'], ['We haven’t tried a fix yet', 'Пока не пробовали исправить']]),
+    en: 'What is the situation now?', ru: 'Какая ситуация сейчас?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q9: {type: 'multi', sec: 'B', col: 'q9_resources', other: true,
+    options: opts([['A mentor or coach with engineering experience', 'Ментор или тренер с инженерным опытом'], ['A 3D printer', '3D-принтер'], ['A CNC machine, laser cutter or other machining tools', 'ЧПУ-станок, лазерный резак или другое оборудование для обработки'], ['A budget for buying parts during the season', 'Бюджет на покупку деталей в течение сезона']]),
+    en: 'What does your team have access to?', ru: 'Что есть у вашей команды?', hen: 'Choose all that apply.', hru: 'Выберите все подходящие.'},
+  q10: {type: 'team', sec: 'B', en: 'About your team', ru: 'О вашей команде', hen: 'Both parts are needed.', hru: 'Нужны обе части.',
+    seasons: opts([['1', '1'], ['2', '2'], ['3–4', '3–4'], ['5 or more', '5 и более']])},
+  q11: {type: 'single', sec: 'B', col: 'q11_research', other: true, teamNo: true,
+    options: opts([['Yes', 'Да'], ['Maybe, if it fits our schedule', 'Возможно, если позволит расписание'], ['Not this season', 'Не в этом сезоне']]),
+    en: 'Would your team like to research this problem with ARI, with guidance from university professors?', ru: 'Хотела бы ваша команда исследовать эту проблему вместе с ARI под руководством университетских профессоров?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q12: {type: 'text', sec: 'B', col: 'q12_comment',
+    en: 'In one or two sentences, describe the problem and what would have helped you solve it.', ru: 'Опишите в одном-двух предложениях проблему и то, что помогло бы её решить.', hen: 'Optional.', hru: 'Необязательно.'}
+};
+const REST = ['q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12'];
+
+const blank = () => ({lang: 'en', screen: 'intro', a: {}, status: ''});
+let S = blank();
+try { const saved = JSON.parse(localStorage.getItem('ari-survey-v2') || 'null'); if (saved && saved.a) S = Object.assign(blank(), saved, {status: ''}); } catch (e) {}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.data && hot.data.a) S = Object.assign(blank(), hot.data);
+if (hot && hot.snapshot) hot.snapshot(() => S);
+const save = () => { try { localStorage.setItem('ari-survey-v2', JSON.stringify(S)); } catch (e) {} };
+
+const L = () => S.lang;
+const t = k => UI[L()][k];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ans = id => S.a[id] || (S.a[id] = {sel: [], other: ''});
+const first = id => (S.a[id] && S.a[id].sel[0]) || '';
+
+function stageKey() {
+  const p = first('q1');
+  if (MECH.includes(p)) return P3[p + '.' + first('q2a')] ? p + '.' + first('q2a') : '';
+  if (p === 'sensors') return P3['sensors.' + first('q2b')] ? 'sensors.' + first('q2b') : '';
+  return '';
+}
+function flow() {
+  const p = first('q1');
+  if (!p) return ['q1', 'q2a', 'q3'].concat(REST);
+  const seq = ['q1'];
+  if (MECH.includes(p)) seq.push('q2a');
+  if (p === 'sensors') seq.push('q2b');
+  const s2 = first('q2a') || first('q2b');
+  if (p !== 'other' && (!s2 || stageKey())) seq.push('q3');
+  return seq.concat(REST);
+}
+function optionsFor(id) {
+  if (id === 'q3') return opts(P3[stageKey()] || []);
+  return Q[id].options;
+}
+const label = (o) => o[L()];
+const labelEn = (id, oid) => { const o = optionsFor(id).find(x => x.id === oid); return o ? o.en : ''; };
+
+function renderPath() {
+  const el = document.getElementById('path');
+  const bits = [];
+  const p = first('q1');
+  if (p && SHORT[p]) bits.push(SHORT[p][L() === 'en' ? 0 : 1]);
+  const s2 = first('q2a') || first('q2b');
+  if (p && s2 && SHORT[s2]) bits.push(SHORT[s2][L() === 'en' ? 0 : 1]);
+  const p3 = first('q3');
+  if (p3 && stageKey()) { const o = optionsFor('q3').find(x => x.id === p3); if (o) bits.push(label(o)); }
+  el.innerHTML = S.screen === 'intro' ? '' : bits.map(b => `<span class="chip"><span>${esc(b)}</span></span>`).join('<span class="sep" aria-hidden="true">›</span>');
+}
+
+function renderIntro() {
+  return `<h1>${esc(t('title'))}</h1><p class="lead">${esc(t('intro1'))}</p><p class="lead">${esc(t('intro2'))}</p>
+  <div class="facts"><div><strong>12</strong>${esc(t('fq'))}</div><div><strong>~5</strong>${esc(t('ft'))}</div><div><strong>2</strong>${esc(t('fl'))}</div></div>
+  <div class="nav" style="border:0;padding:0;margin:0"><button class="btn main" type="button" data-act="start">${esc(t('start'))}</button></div>`;
+}
+
+function optButtons(id, list, multi) {
+  const a = ans(id), q = Q[id];
+  const full = multi && q.max && a.sel.length >= q.max;
+  const twoCol = list.length >= 5 && list.every(o => label(o).length <= 30);
+  const items = list.concat(q.other ? [{id: 'other', en: UI.en.other, ru: UI.ru.other}] : []);
+  return `<div class="opts${twoCol ? ' two' : ''}${multi ? ' multi' : ''}" role="${multi ? 'group' : 'radiogroup'}">` + items.map(o => {
+    const on = a.sel.includes(o.id);
+    return `<button type="button" class="opt" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}" data-opt="${esc(o.id)}"${full && !on ? ' disabled' : ''}><span class="mark"></span><span>${esc(label(o))}</span></button>`;
+  }).join('') + `</div>` + (a.sel.includes('other') ? `<label class="field"><span>${esc(t('other'))}</span><input id="other-${id}" type="text" maxlength="200" placeholder="${esc(t('otherPh'))}" value="${esc(a.other)}"></label>` : '');
+}
+
+function renderQuestion(id) {
+  const q = Q[id], seq = flow(), n = seq.indexOf(id) + 1, total = seq.length;
+  let body = '';
+  if (q.type === 'single' || q.type === 'multi') body = optButtons(id, optionsFor(id), q.type === 'multi');
+  if (id === 'q11' && ['o0', 'o1'].includes(first('q11'))) body += `<label class="field"><span>${esc(t('team'))}</span><input id="team-no" type="text" inputmode="numeric" maxlength="10" value="${esc(ans('q11').team || '')}"></label>`;
+  if (q.type === 'team') {
+    const a = ans('q10');
+    body = `<p class="sub">${esc(t('seasons'))}</p><div class="row" role="radiogroup">` + q.seasons.map(o => `<button type="button" class="opt" role="radio" aria-checked="${a.sel.includes(o.id)}" data-opt="${o.id}"><span class="mark"></span><span>${esc(label(o))}</span></button>`).join('') + `</div>
+    <label class="field"><span class="sub" style="display:block;color:var(--ink)">${esc(t('country'))}</span><select id="country"><option value="">${esc(t('countryPh'))}</option>` + CODES.map(c => [c, cname(c, L())]).sort((x, y) => x[1].localeCompare(y[1], L())).map(([c, n]) => `<option value="${c}"${a.country === c ? ' selected' : ''}>${esc(n)}</option>`).join('') + `</select></label>`;
+  }
+  if (q.type === 'text') body = `<label class="field"><span class="sr">${esc(t('textPh'))}</span><textarea id="free" maxlength="1000" placeholder="${esc(t('textPh'))}">${esc(ans('q12').text || '')}</textarea></label>`;
+  const last = n === total;
+  return `<div class="meta"><span><b>${esc(t('qOf')(n, total))}</b></span><span>${esc(t(q.sec === 'A' ? 'partA' : 'partB'))}</span></div>
+  <div class="bar"><i style="width:${Math.round((n - 1) / total * 100)}%"></i></div>
+  <h2>${esc(q[L()])}</h2><p class="hint">${esc(q['h' + L()])}</p>${body}
+  <p class="err" id="err">${esc(S.status === 'error' ? t('sendErr') : '')}</p>
+  <div class="nav"><button class="btn" type="button" data-act="back">${esc(t('back'))}</button><button class="btn main" type="button" data-act="${last ? 'submit' : 'next'}"${S.status === 'sending' ? ' disabled' : ''}>${esc(S.status === 'sending' ? t('sending') : t(last ? 'submit' : 'next'))}</button></div>`;
+}
+
+function answerText(id, lang) {
+  const q = Q[id], a = S.a[id];
+  if (!a) return '';
+  if (q.type === 'text') return (a.text || '').trim();
+  if (q.type === 'team') return '';
+  const list = optionsFor(id);
+  return a.sel.map(s => s === 'other' ? `${UI[lang].other}: ${a.other.trim()}` : (list.find(o => o.id === s) || {})[lang]).filter(Boolean).join('; ');
+}
+
+function renderDone() {
+  const items = flow().map(id => {
+    let v = answerText(id, L());
+    if (id === 'q10') { const a = ans('q10'); const s = Q.q10.seasons.find(o => a.sel.includes(o.id)); v = `${t('seasons')}: ${s ? label(s) : ''}. ${t('country')}: ${a.country ? cname(a.country, L()) : ''}`; }
+    if (id === 'q11' && ans('q11').team) v += ` (${ans('q11').team})`;
+    return `<li><small>${esc(Q[id][L()])}</small><span>${esc(v || t('skipped'))}</span></li>`;
+  }).join('');
+  return `<h1>${esc(t('thanks'))}</h1><p class="lead">${esc(t('thanksBody'))}</p>${ENDPOINT ? '' : `<p class="note">${esc(t('preview'))}</p>`}
+  <details style="margin-top:20px"><summary style="cursor:pointer;font-weight:600">${esc(t('yours'))}</summary><ul class="summary">${items}</ul></details>
+  <div class="nav"><button class="btn main" type="button" data-act="again">${esc(t('again'))}</button></div>`;
+}
+
+function render() {
+  document.documentElement.lang = L();
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L())));
+  const card = document.getElementById('card');
+  card.innerHTML = S.screen === 'intro' ? renderIntro() : S.screen === 'done' ? renderDone() : renderQuestion(S.screen);
+  renderPath();
+  save();
+}
+
+function validate(id) {
+  const q = Q[id], a = ans(id);
+  if (q.type === 'text') return '';
+  if (q.type === 'team') return a.sel.length && a.country !== undefined && a.country !== '' ? '' : t('needBoth');
+  if (!a.sel.length) return t('needOne');
+  if (a.sel.includes('other') && !a.other.trim()) return t('needOther');
+  return '';
+}
+function go(dir) {
+  const seq = flow(), i = seq.indexOf(S.screen);
+  if (dir < 0) { S.screen = i <= 0 ? 'intro' : seq[i - 1]; S.status = ''; render(); return; }
+  const msg = validate(S.screen);
+  if (msg) { document.getElementById('err').textContent = msg; return; }
+  S.screen = seq[i + 1]; render();
+  const h = document.querySelector('#card h2'); if (h) h.scrollIntoView({block: 'nearest'});
+}
+
+function buildRow() {
+  const row = {submitted_at: new Date().toISOString(), language: S.lang};
+  flow().forEach(id => { if (Q[id].col) row[Q[id].col] = answerText(id, 'en'); });
+  const a = ans('q10'); const s = Q.q10.seasons.find(o => a.sel.includes(o.id));
+  row.q10_seasons = s ? s.en : '';
+  row.q10_country = a.country ? cname(a.country, 'en') : '';
+  row.q11_team_number = ['o0', 'o1'].includes(first('q11')) ? (ans('q11').team || '').trim() : '';
+  return row;
+}
+async function submit() {
+  const msg = validate(S.screen);
+  if (msg) { document.getElementById('err').textContent = msg; return; }
+  if (!ENDPOINT) { S.screen = 'done'; render(); return; }
+  S.status = 'sending'; render();
+  try {
+    await fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(buildRow())});
+    S.status = ''; S.screen = 'done';
+  } catch (e) { S.status = 'error'; }
+  render();
+}
+
+document.addEventListener('click', e => {
+  const lb = e.target.closest('.lang button');
+  if (lb) { S.lang = lb.dataset.lang; render(); return; }
+  const act = e.target.closest('[data-act]');
+  if (act) {
+    const k = act.dataset.act;
+    if (k === 'start') { S.screen = 'q1'; render(); }
+    if (k === 'next') go(1);
+    if (k === 'back') go(-1);
+    if (k === 'submit') submit();
+    if (k === 'again') { S = Object.assign(blank(), {lang: S.lang}); render(); }
+    return;
+  }
+  const ob = e.target.closest('.opt');
+  if (!ob || ob.disabled) return;
+  const id = S.screen, q = Q[id], a = ans(id), oid = ob.dataset.opt;
+  if (q.type === 'multi') {
+    if (a.sel.includes(oid)) a.sel = a.sel.filter(x => x !== oid);
+    else if (q.none !== undefined && oid === 'o' + q.none) a.sel = [oid];
+    else { a.sel = a.sel.filter(x => q.none === undefined || x !== 'o' + q.none); if (!q.max || a.sel.length < q.max) a.sel.push(oid); }
+  } else {
+    const changed = a.sel[0] !== oid;
+    a.sel = [oid];
+    if (changed && id === 'q1') { delete S.a.q2a; delete S.a.q2b; delete S.a.q3; }
+    if (changed && (id === 'q2a' || id === 'q2b')) delete S.a.q3;
+  }
+  render();
+  const other = document.getElementById('other-' + id);
+  if (other && oid === 'other') other.focus();
+  const auto = q.type === 'single' && oid !== 'other' && !q.teamNo;
+  if (auto) setTimeout(() => { if (S.screen === id && first(id) === oid) go(1); }, 260);
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id && el.id.startsWith('other-')) ans(S.screen).other = el.value;
+  if (el.id === 'team-no') ans('q11').team = el.value;
+  if (el.id === 'free') ans('q12').text = el.value;
+  if (el.id === 'country') ans('q10').country = el.value;
+  const err = document.getElementById('err'); if (err && S.status !== 'error') err.textContent = '';
+  save();
+});
+document.addEventListener('change', e => { if (e.target.id === 'country') { ans('q10').country = e.target.value; save(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); const b = document.querySelector('[data-act="next"],[data-act="submit"]'); if (b) b.click(); }
+});
+
+const start = data => { if (data && data.a) S = Object.assign(blank(), data); render(); };
+if (hot && hot.ready) hot.ready(start); else start();
+}
+</script>
+
+</body>
+</html>
