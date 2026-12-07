@@ -76,10 +76,11 @@ h2{font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;margi
 .facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 26px;padding:16px 0;border-block:1px solid var(--line)}
 .facts div{font-size:14px;color:var(--muted)}
 .facts strong{display:block;font-size:22px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
-.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin:16px 0 0}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 20px}
 .summary{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .summary li{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .summary small{color:var(--muted);font-size:13px}
+.group{grid-column:1/-1;margin:10px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){.opts.two{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.btn{padding:12px 16px}}
 @media(prefers-reduced-motion:reduce){.bar i,.opt{transition:none}}
@@ -105,11 +106,13 @@ h2{font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;margi
 // Paste the Google Apps Script web app URL here to collect responses in a Google Sheet.
 // Left empty, the survey runs in preview mode and sends nothing.
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycby8uBhIc-icBvj1M6xLrVmH9KtdQEH7yzEKpkTI8_LHmVy7ZMSsmRDi-BJl-TjXSjXT/exec';
+const LIVE = 'https://alihansovetbek2010-code.github.io/ari-survey/';
+const liveNote = k => ENDPOINT ? '' : `<p class="note">${esc(t(k))} <a href="${LIVE}" style="color:inherit;font-weight:600;overflow-wrap:anywhere">${LIVE.replace('https://', '')}</a></p>`;
 
 const UI = {
   en: {
-    title: 'Which technical problem held your team back most this season?',
-    intro1: 'Pick the one problem that hurt your robot most in the BioBuzz season. Each answer decides the next question, so you only see what fits your team.',
+    title: 'Which problem held your team back most this season?',
+    intro1: 'Pick the one problem that held your team back most in the BioBuzz season: a part of the robot, or budget and buying parts. Each answer decides the next question, so you only see what fits your team.',
     intro2: 'ARI will use the results to choose its first research topic with university professors.',
     fq: 'questions', ft: 'minutes', fl: 'languages',
     start: 'Start the survey', back: 'Back', next: 'Continue', submit: 'Submit answers', sending: 'Sending…',
@@ -119,13 +122,14 @@ const UI = {
     seasons: 'Seasons in FTC, including this one', country: 'Country', countryPh: 'Choose a country',
     team: 'FTC team number (optional)', textPh: 'One or two sentences',
     thanks: 'Thank you!', thanksBody: 'Your answers help ARI find the problems that hold FTC teams back most and choose what to research first.',
-    preview: 'Preview mode: this copy is not connected to a response sheet, so your answers were not sent anywhere.',
+    preview: 'This is only a preview, so your answers were not saved. To submit real answers, use the live survey:',
+    previewTop: 'Preview copy: answers here are not saved. Share and fill in the live survey instead:',
     sendErr: 'Your answers could not be sent. Check your connection and try again.',
-    yours: 'Your answers', again: 'Start a new response', skipped: 'Skipped'
+    yours: 'Your answers', again: 'Start a new response', skipped: 'Skipped', group: 'Not about the robot itself'
   },
   ru: {
-    title: 'Какая техническая проблема больше всего мешала вашей команде в этом сезоне?',
-    intro1: 'Выберите одну проблему, которая больше всего мешала вашему роботу в сезоне BioBuzz. Каждый ответ определяет следующий вопрос, поэтому вы увидите только то, что подходит вашей команде.',
+    title: 'Какая проблема больше всего мешала вашей команде в этом сезоне?',
+    intro1: 'Выберите одну проблему, которая больше всего мешала вашей команде в сезоне BioBuzz: часть робота или бюджет и закупка деталей. Каждый ответ определяет следующий вопрос, поэтому вы увидите только то, что подходит вашей команде.',
     intro2: 'ARI использует результаты, чтобы вместе с университетскими профессорами выбрать первую тему исследования.',
     fq: 'вопросов', ft: 'минут', fl: 'языка',
     start: 'Начать опрос', back: 'Назад', next: 'Далее', submit: 'Отправить ответы', sending: 'Отправка…',
@@ -135,9 +139,10 @@ const UI = {
     seasons: 'Сезонов в FTC, включая этот', country: 'Страна', countryPh: 'Выберите страну',
     team: 'Номер команды FTC (необязательно)', textPh: 'Одно-два предложения',
     thanks: 'Спасибо!', thanksBody: 'Ваши ответы помогут ARI найти проблемы, которые больше всего мешают командам FTC, и выбрать, что исследовать в первую очередь.',
-    preview: 'Режим предпросмотра: эта копия не подключена к таблице ответов, поэтому ответы никуда не отправлены.',
+    preview: 'Это только предпросмотр, ответы не сохранены. Чтобы отправить настоящие ответы, откройте рабочую версию опроса:',
+    previewTop: 'Это копия для предпросмотра: ответы здесь не сохраняются. Отправляйте и заполняйте рабочую версию:',
     sendErr: 'Не удалось отправить ответы. Проверьте подключение и попробуйте ещё раз.',
-    yours: 'Ваши ответы', again: 'Заполнить заново', skipped: 'Пропущено'
+    yours: 'Ваши ответы', again: 'Заполнить заново', skipped: 'Пропущено', group: 'Не связано с самим роботом'
   }
 };
 
@@ -150,10 +155,12 @@ const PARTS = [
   ['shooter', 'Shooter', 'Шутер'],
   ['hood', 'Hood', 'Худ'],
   ['turret', 'Turret', 'Турель'],
-  ['sensors', 'Sensors and code only (odometry, Limelight, autonomous, general code)', 'Только датчики и код (одометрия, Limelight, автоном, общий код)']
+  ['sensors', 'Sensors and code only (odometry, Limelight, autonomous, general code)', 'Только датчики и код (одометрия, Limelight, автоном, общий код)'],
+  ['budget', 'Budget and funding (money, budget plan, spending)', 'Бюджет и финансирование (деньги, смета, расходы)'],
+  ['supply', 'Buying parts and suppliers (finding parts, delivery, quality)', 'Закупка деталей и поставщики (поиск деталей, доставка, качество)']
 ];
 const MECH = ['drivetrain', 'intake', 'flower', 'transfer', 'shooter', 'hood', 'turret'];
-const SHORT = {drivetrain: ['Drivetrain', 'Драйвтрейн'], intake: ['Intake', 'Интейк'], flower: ['Flower take-up', 'Забор с цветков'], transfer: ['Transfer', 'Трансфер'], shooter: ['Shooter', 'Шутер'], hood: ['Hood', 'Худ'], turret: ['Turret', 'Турель'], sensors: ['Sensors and code', 'Датчики и код'], design: ['Design', 'Проектирование'], build: ['Building', 'Сборка'], prog: ['Programming', 'Программирование'], odo: ['Odometry', 'Одометрия'], cam: ['Camera', 'Камера'], auto: ['Autonomous', 'Автоном'], code: ['General code', 'Общий код']};
+const SHORT = {budget: ['Budget and funding', 'Бюджет'], supply: ['Buying parts', 'Закупка деталей'], drivetrain: ['Drivetrain', 'Драйвтрейн'], intake: ['Intake', 'Интейк'], flower: ['Flower take-up', 'Забор с цветков'], transfer: ['Transfer', 'Трансфер'], shooter: ['Shooter', 'Шутер'], hood: ['Hood', 'Худ'], turret: ['Turret', 'Турель'], sensors: ['Sensors and code', 'Датчики и код'], design: ['Design', 'Проектирование'], build: ['Building', 'Сборка'], prog: ['Programming', 'Программирование'], odo: ['Odometry', 'Одометрия'], cam: ['Camera', 'Камера'], auto: ['Autonomous', 'Автоном'], code: ['General code', 'Общий код']};
 
 const P3 = {
   'drivetrain.design': [['Wheels not placed symmetrically, so strafing is poor', 'Колёса расположены несимметрично, поэтому плохой страйф'], ['Wrong gear ratio: too slow or too little torque', 'Неверное передаточное число: слишком медленно или мало крутящего момента'], ['Not enough room left for other mechanisms', 'Не хватает места для других механизмов'], ['Weight or center of gravity is off', 'Неправильный вес или центр тяжести']],
@@ -192,8 +199,8 @@ const opts = list => list.map((o, i) => o.length === 3 ? {id: o[0], en: o[1], ru
 
 const Q = {
   q1: {type: 'single', sec: 'A', col: 'q1_part', other: true, options: opts(PARTS),
-    en: 'Which part of your robot gave your team the most trouble this BioBuzz season?', ru: 'Какая часть робота доставила вашей команде больше всего проблем в сезоне BioBuzz?',
-    hen: 'Choose one. If several parts were involved, pick the one that hurt most.', hru: 'Выберите один вариант. Если проблема затронула несколько частей, выберите ту, которая мешала больше всего.'},
+    en: 'What gave your team the most trouble this BioBuzz season?', ru: 'Что доставило вашей команде больше всего проблем в сезоне BioBuzz?',
+    hen: 'Choose one: a part of the robot, or budget and buying parts. If several were involved, pick the one that hurt most.', hru: 'Выберите один вариант: часть робота или бюджет и закупка деталей. Если проблем несколько, выберите ту, которая мешала больше всего.'},
   q2a: {type: 'single', sec: 'A', col: 'q2_stage_or_system', other: true,
     options: opts([['design', 'CAD, design or prototyping (sizes, layout, gear ratios)', 'CAD, проектирование или прототипирование (размеры, компоновка, передаточные числа)'], ['build', 'Building and mechanical reliability (wear, jams, breakage)', 'Сборка и механическая надёжность (износ, заклинивание, поломки)'], ['prog', 'Programming and tuning', 'Программирование и настройка']]),
     en: 'At what stage did the problem mainly show up?', ru: 'На каком этапе в основном возникала проблема?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
@@ -202,6 +209,18 @@ const Q = {
     en: 'Which system was it?', ru: 'Какая это была система?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
   q3: {type: 'single', sec: 'A', col: 'q3_problem', other: true,
     en: 'Which of these best describes the problem?', ru: 'Что лучше всего описывает проблему?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q2bud: {type: 'single', sec: 'A', col: 'q2_stage_or_system', other: true,
+    options: opts([['Our budget was too small for what we needed', 'Бюджета не хватало на то, что нам было нужно'], ['We had no budget plan, so money ran out or went to the wrong things', 'У нас не было сметы, поэтому деньги закончились или ушли не на то'], ['Unplanned costs used up the budget (broken parts, registration, travel)', 'Непредвиденные расходы съели бюджет (сломанные детали, регистрация, поездки)'], ['Money from the school, parents or sponsors came late or needed long approval', 'Деньги от школы, родителей или спонсоров приходили поздно или долго согласовывались']]),
+    en: 'What was the main budget problem?', ru: 'В чём была главная проблема с бюджетом?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q3bud: {type: 'multi', sec: 'A', col: 'q3_problem', prefix: 'Money from: ', other: true,
+    options: opts([['Parents', 'Родители'], ['School', 'Школа'], ['Sponsors or companies', 'Спонсоры или компании'], ['Grants or government programs', 'Гранты или государственные программы']]),
+    en: 'Where does most of your team’s money come from?', ru: 'Откуда у вашей команды в основном деньги?', hen: 'Choose all that apply.', hru: 'Выберите все подходящие.'},
+  q2sup: {type: 'single', sec: 'A', col: 'q2_stage_or_system', other: true,
+    options: opts([['Parts arrived late or not at all (shipping, customs, supplier problems)', 'Детали приходили поздно или не приходили вовсе (доставка, таможня, проблемы с поставщиком)'], ['Hard to find the right parts or a supplier that has them', 'Трудно найти нужные детали или поставщика, у которого они есть'], ['We bought wrong or incompatible parts', 'Мы купили не те или несовместимые детали'], ['Parts were faulty or low quality (for example cheap copies)', 'Детали были бракованными или некачественными (например, дешёвые копии)']]),
+    en: 'What was the main problem with buying parts?', ru: 'В чём была главная проблема с закупкой деталей?', hen: 'Choose one.', hru: 'Выберите один вариант.'},
+  q3sup: {type: 'multi', sec: 'A', col: 'q3_problem', prefix: 'Buys parts from: ', other: true,
+    options: opts([['Official stores (goBILDA, REV, AndyMark)', 'Официальные магазины (goBILDA, REV, AndyMark)'], ['A local reseller in our country', 'Местный продавец или дистрибьютор в нашей стране'], ['Online marketplaces (AliExpress, Taobao, Amazon and similar)', 'Онлайн-маркетплейсы (AliExpress, Taobao, Amazon и похожие)'], ['A forwarder or someone bringing parts from abroad', 'Посредник или знакомые, которые привозят детали из-за границы']]),
+    en: 'Where do you buy most of your parts?', ru: 'Где вы в основном покупаете детали?', hen: 'Choose all that apply.', hru: 'Выберите все подходящие.'},
   q4: {type: 'multi', max: 2, sec: 'A', col: 'q4_why_hard', other: true,
     options: opts([['We didn’t know how to find the cause or the right approach', 'Мы не знали, как найти причину или правильный подход'], ['We didn’t have the parts, tools or money we needed', 'Не хватало деталей, инструментов или денег'], ['We didn’t have enough time to test and improve it', 'Не хватало времени на тесты и доработку'], ['We had no mentor or experienced person to ask', 'Не было ментора или опытного человека, у которого можно спросить']]),
     en: 'What made this problem hard to solve?', ru: 'Что мешало решить эту проблему?', hen: 'Choose up to two.', hru: 'Выберите не более двух.'},
@@ -232,11 +251,11 @@ const REST = ['q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12'];
 
 const blank = () => ({lang: 'en', screen: 'intro', a: {}, status: ''});
 let S = blank();
-try { const saved = JSON.parse(localStorage.getItem('ari-survey-v2') || 'null'); if (saved && saved.a) S = Object.assign(blank(), saved, {status: ''}); } catch (e) {}
+try { const saved = JSON.parse(localStorage.getItem('ari-survey-v3') || 'null'); if (saved && saved.a) S = Object.assign(blank(), saved, {status: ''}); } catch (e) {}
 const hot = window.claude && window.claude.hot;
 if (hot && hot.data && hot.data.a) S = Object.assign(blank(), hot.data);
 if (hot && hot.snapshot) hot.snapshot(() => S);
-const save = () => { try { localStorage.setItem('ari-survey-v2', JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem('ari-survey-v3', JSON.stringify(S)); } catch (e) {} };
 
 const L = () => S.lang;
 const t = k => UI[L()][k];
@@ -254,6 +273,8 @@ function flow() {
   const p = first('q1');
   if (!p) return ['q1', 'q2a', 'q3'].concat(REST);
   const seq = ['q1'];
+  if (p === 'budget') return seq.concat(['q2bud', 'q3bud'], REST);
+  if (p === 'supply') return seq.concat(['q2sup', 'q3sup'], REST);
   if (MECH.includes(p)) seq.push('q2a');
   if (p === 'sensors') seq.push('q2b');
   const s2 = first('q2a') || first('q2b');
@@ -276,11 +297,13 @@ function renderPath() {
   if (p && s2 && SHORT[s2]) bits.push(SHORT[s2][L() === 'en' ? 0 : 1]);
   const p3 = first('q3');
   if (p3 && stageKey()) { const o = optionsFor('q3').find(x => x.id === p3); if (o) bits.push(label(o)); }
+  const m2 = p === 'budget' ? 'q2bud' : p === 'supply' ? 'q2sup' : '';
+  if (m2 && first(m2)) { const o = optionsFor(m2).find(x => x.id === first(m2)); if (o) bits.push(label(o)); }
   el.innerHTML = S.screen === 'intro' ? '' : bits.map(b => `<span class="chip"><span>${esc(b)}</span></span>`).join('<span class="sep" aria-hidden="true">›</span>');
 }
 
 function renderIntro() {
-  return `<h1>${esc(t('title'))}</h1><p class="lead">${esc(t('intro1'))}</p><p class="lead">${esc(t('intro2'))}</p>
+  return `${liveNote('previewTop')}<h1>${esc(t('title'))}</h1><p class="lead">${esc(t('intro1'))}</p><p class="lead">${esc(t('intro2'))}</p>
   <div class="facts"><div><strong>12</strong>${esc(t('fq'))}</div><div><strong>~5</strong>${esc(t('ft'))}</div><div><strong>2</strong>${esc(t('fl'))}</div></div>
   <div class="nav" style="border:0;padding:0;margin:0"><button class="btn main" type="button" data-act="start">${esc(t('start'))}</button></div>`;
 }
@@ -292,7 +315,7 @@ function optButtons(id, list, multi) {
   const items = list.concat(q.other ? [{id: 'other', en: UI.en.other, ru: UI.ru.other}] : []);
   return `<div class="opts${twoCol ? ' two' : ''}${multi ? ' multi' : ''}" role="${multi ? 'group' : 'radiogroup'}">` + items.map(o => {
     const on = a.sel.includes(o.id);
-    return `<button type="button" class="opt" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}" data-opt="${esc(o.id)}"${full && !on ? ' disabled' : ''}><span class="mark"></span><span>${esc(label(o))}</span></button>`;
+    return (id === 'q1' && o.id === 'budget' ? `<p class="group">${esc(t('group'))}</p>` : '') + `<button type="button" class="opt" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}" data-opt="${esc(o.id)}"${full && !on ? ' disabled' : ''}><span class="mark"></span><span>${esc(label(o))}</span></button>`;
   }).join('') + `</div>` + (a.sel.includes('other') ? `<label class="field"><span>${esc(t('other'))}</span><input id="other-${id}" type="text" maxlength="200" placeholder="${esc(t('otherPh'))}" value="${esc(a.other)}"></label>` : '');
 }
 
@@ -331,7 +354,7 @@ function renderDone() {
     if (id === 'q11' && ans('q11').team) v += ` (${ans('q11').team})`;
     return `<li><small>${esc(Q[id][L()])}</small><span>${esc(v || t('skipped'))}</span></li>`;
   }).join('');
-  return `<h1>${esc(t('thanks'))}</h1><p class="lead">${esc(t('thanksBody'))}</p>${ENDPOINT ? '' : `<p class="note">${esc(t('preview'))}</p>`}
+  return `<h1>${esc(t('thanks'))}</h1><p class="lead">${esc(t('thanksBody'))}</p>${liveNote('preview')}
   <details style="margin-top:20px"><summary style="cursor:pointer;font-weight:600">${esc(t('yours'))}</summary><ul class="summary">${items}</ul></details>
   <div class="nav"><button class="btn main" type="button" data-act="again">${esc(t('again'))}</button></div>`;
 }
@@ -364,7 +387,7 @@ function go(dir) {
 
 function buildRow() {
   const row = {submitted_at: new Date().toISOString(), language: S.lang};
-  flow().forEach(id => { if (Q[id].col) row[Q[id].col] = answerText(id, 'en'); });
+  flow().forEach(id => { if (Q[id].col) { const v = answerText(id, 'en'); row[Q[id].col] = v && Q[id].prefix ? Q[id].prefix + v : v; } });
   const a = ans('q10'); const s = Q.q10.seasons.find(o => a.sel.includes(o.id));
   row.q10_seasons = s ? s.en : '';
   row.q10_country = a.country ? cname(a.country, 'en') : '';
@@ -406,7 +429,7 @@ document.addEventListener('click', e => {
   } else {
     const changed = a.sel[0] !== oid;
     a.sel = [oid];
-    if (changed && id === 'q1') { delete S.a.q2a; delete S.a.q2b; delete S.a.q3; }
+    if (changed && id === 'q1') { delete S.a.q2a; delete S.a.q2b; delete S.a.q3; delete S.a.q2bud; delete S.a.q3bud; delete S.a.q2sup; delete S.a.q3sup; }
     if (changed && (id === 'q2a' || id === 'q2b')) delete S.a.q3;
   }
   render();
