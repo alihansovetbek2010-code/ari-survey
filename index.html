@@ -221,6 +221,12 @@ const Q = {
   q3sup: {type: 'multi', sec: 'A', col: 'q3_problem', prefix: 'Buys parts from: ', other: true,
     options: opts([['Official stores (goBILDA, REV, AndyMark)', 'Официальные магазины (goBILDA, REV, AndyMark)'], ['A local reseller in our country', 'Местный продавец или дистрибьютор в нашей стране'], ['Online marketplaces (AliExpress, Taobao, Amazon and similar)', 'Онлайн-маркетплейсы (AliExpress, Taobao, Amazon и похожие)'], ['A forwarder or someone bringing parts from abroad', 'Посредник или знакомые, которые привозят детали из-за границы']]),
     en: 'Where do you buy most of your parts?', ru: 'Где вы в основном покупаете детали?', hen: 'Choose all that apply.', hru: 'Выберите все подходящие.'},
+  q4bud: {type: 'multi', max: 2, sec: 'A', col: 'q4_why_hard', other: true,
+    options: opts([['We didn’t know how to plan a budget or track spending', 'Мы не знали, как составить смету или следить за расходами'], ['We didn’t know how to find sponsors or other funding', 'Мы не знали, как найти спонсоров или другое финансирование'], ['There was no more money: the school or parents couldn’t give more', 'Больше денег просто не было: школа или родители не могли дать больше']]),
+    en: 'What made this problem hard to solve?', ru: 'Что мешало решить эту проблему?', hen: 'Choose up to two.', hru: 'Выберите не более двух.'},
+  q4sup: {type: 'multi', max: 2, sec: 'A', col: 'q4_why_hard', other: true,
+    options: opts([['We didn’t know how to choose a reliable supplier', 'Мы не знали, как выбрать надёжного поставщика'], ['No reliable supplier sells or delivers to our country', 'Ни один надёжный поставщик не продаёт и не доставляет в нашу страну'], ['Reliable suppliers or faster shipping cost too much', 'Надёжные поставщики или быстрая доставка стоят слишком дорого']]),
+    en: 'What made this problem hard to solve?', ru: 'Что мешало решить эту проблему?', hen: 'Choose up to two.', hru: 'Выберите не более двух.'},
   q4: {type: 'multi', max: 2, sec: 'A', col: 'q4_why_hard', other: true,
     options: opts([['We didn’t know how to find the cause or the right approach', 'Мы не знали, как найти причину или правильный подход'], ['We didn’t have the parts, tools or money we needed', 'Не хватало деталей, инструментов или денег'], ['We didn’t have enough time to test and improve it', 'Не хватало времени на тесты и доработку'], ['We had no mentor or experienced person to ask', 'Не было ментора или опытного человека, у которого можно спросить']]),
     en: 'What made this problem hard to solve?', ru: 'Что мешало решить эту проблему?', hen: 'Choose up to two.', hru: 'Выберите не более двух.'},
@@ -273,8 +279,8 @@ function flow() {
   const p = first('q1');
   if (!p) return ['q1', 'q2a', 'q3'].concat(REST);
   const seq = ['q1'];
-  if (p === 'budget') return seq.concat(['q2bud', 'q3bud'], REST);
-  if (p === 'supply') return seq.concat(['q2sup', 'q3sup'], REST);
+  if (p === 'budget') return seq.concat(['q2bud', 'q3bud', 'q4bud'], REST.slice(1));
+  if (p === 'supply') return seq.concat(['q2sup', 'q3sup', 'q4sup'], REST.slice(1));
   if (MECH.includes(p)) seq.push('q2a');
   if (p === 'sensors') seq.push('q2b');
   const s2 = first('q2a') || first('q2b');
@@ -429,7 +435,7 @@ document.addEventListener('click', e => {
   } else {
     const changed = a.sel[0] !== oid;
     a.sel = [oid];
-    if (changed && id === 'q1') { delete S.a.q2a; delete S.a.q2b; delete S.a.q3; delete S.a.q2bud; delete S.a.q3bud; delete S.a.q2sup; delete S.a.q3sup; }
+    if (changed && id === 'q1') { delete S.a.q2a; delete S.a.q2b; delete S.a.q3; delete S.a.q2bud; delete S.a.q3bud; delete S.a.q4bud; delete S.a.q2sup; delete S.a.q3sup; delete S.a.q4sup; }
     if (changed && (id === 'q2a' || id === 'q2b')) delete S.a.q3;
   }
   render();
